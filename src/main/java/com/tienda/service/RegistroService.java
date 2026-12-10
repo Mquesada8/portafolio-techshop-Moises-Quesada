@@ -1,9 +1,11 @@
 package com.tienda.service;
 
+import com.tienda.domain.Constante;
 import com.tienda.domain.Usuario;
 import jakarta.mail.MessagingException;
 import java.util.Locale;
 import java.util.Optional;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.MessageSource;
 import org.springframework.context.NoSuchMessageException;
@@ -12,17 +14,13 @@ import org.springframework.ui.Model;
 import org.springframework.web.multipart.MultipartFile;
 
 @Service
+@RequiredArgsConstructor
 public class RegistroService {
 
     private final CorreoService correoService;
     private final UsuarioService usuarioService;
     private final MessageSource messageSource;
-
-    public RegistroService(CorreoService correoService, UsuarioService usuarioService, MessageSource messageSource) {
-        this.correoService = correoService;
-        this.usuarioService = usuarioService;
-        this.messageSource = messageSource;
-    }
+    private final ConstanteService constanteService;
 
     //Este método se usa en el enlace del correo enviado...
     public Model activar(Model model, String username, String clave) {
@@ -39,7 +37,7 @@ public class RegistroService {
     //Este método es el que finalmente crea el usuario en el sistema
     public void activar(Usuario usuario, MultipartFile imagenFile) {
         usuario.setActivo(true);
-        usuarioService.save(usuario, imagenFile,true);
+        usuarioService.save(usuario, imagenFile, true);
     }
 
     public Model crearUsuario(Model model, Usuario usuario) throws MessagingException {
@@ -48,7 +46,7 @@ public class RegistroService {
             String clave = demeClave();
             usuario.setPassword(clave);
             usuario.setActivo(false);
-            usuarioService.save(usuario, null,false);
+            usuarioService.save(usuario, null, false);
             enviaCorreoActivar(usuario, clave);
             mensaje = String.format(messageSource.getMessage("registro.mensaje.activacion.ok", null, Locale.getDefault()), usuario.getCorreo());
         } catch (MessagingException | NoSuchMessageException e) {
@@ -64,13 +62,13 @@ public class RegistroService {
         String mensaje;
         Optional<Usuario> usuarioOpt = usuarioService.getUsuarioPorUsernameOCorreo(usuario.getUsername(), usuario.getCorreo());
         if (!usuarioOpt.isEmpty()) {
-            usuario=usuarioOpt.get();
+            usuario = usuarioOpt.get();
             String clave = demeClave();
             usuario.setPassword(clave);
             usuario.setActivo(false);
-            usuarioService.save(usuario, null,false);
+            usuarioService.save(usuario, null, false);
             enviaCorreoRecordar(usuario, clave);
-            mensaje = String.format(messageSource.getMessage("registro.mensaje.recordar.ok",   null, Locale.getDefault()), usuario.getCorreo());
+            mensaje = String.format(messageSource.getMessage("registro.mensaje.recordar.ok", null, Locale.getDefault()), usuario.getCorreo());
         } else {
             mensaje = String.format(messageSource.getMessage("registro.mensaje.usuario.o.correo", null, Locale.getDefault()), usuario.getUsername(), usuario.getCorreo());
         }
@@ -88,12 +86,10 @@ public class RegistroService {
         return clave;
     }
 
-    //Ojo cómo le lee una informacion del application.properties
-    @Value("${servidor.http}")
-    private String servidor;
 
     private void enviaCorreoActivar(Usuario usuario, String clave) throws MessagingException {
         String mensaje = messageSource.getMessage("registro.correo.activar", null, Locale.getDefault());
+        var servidor = getServidor();
         mensaje = String.format(mensaje, usuario.getNombre(), usuario.getApellidos(), servidor, usuario.getUsername(), clave);
         String asunto = messageSource.getMessage("registro.mensaje.activacion", null, Locale.getDefault());
         correoService.enviarCorreoHtml(usuario.getCorreo(), asunto, mensaje);
@@ -101,8 +97,14 @@ public class RegistroService {
 
     private void enviaCorreoRecordar(Usuario usuario, String clave) throws MessagingException {
         String mensaje = messageSource.getMessage("registro.correo.recordar", null, Locale.getDefault());
+        var servidor = getServidor();
         mensaje = String.format(mensaje, usuario.getNombre(), usuario.getApellidos(), servidor, usuario.getUsername(), clave);
         String asunto = messageSource.getMessage("registro.mensaje.recordar", null, Locale.getDefault());
         correoService.enviarCorreoHtml(usuario.getCorreo(), asunto, mensaje);
+    }
+
+    private String getServidor() {
+        Optional<Constante> constante = constanteService.findByAtributo("servidor.http");
+        return constante.isPresent() ? constante.get().getValor() : "localhost";
     }
 }
