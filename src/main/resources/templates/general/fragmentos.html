@@ -17,6 +17,8 @@
     <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
     <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
     <script th:src="@{/js/rutinas.js}"></script>
+    <meta name="_csrf" th:content="${_csrf.token}"/>
+    <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
 </head>
 <body>
 
@@ -67,7 +69,29 @@
                     </li>
                 </ul>
                 <div id="resultBlock">
-                </div> 
+                </div>
+
+                <ul class="navbar-nav" sec:authorize="!isAuthenticated()">
+                    <li class="nav-item my-auto">
+                        <a class="nav-link" th:href="@{/login}">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span class="ms-1">Login</span>
+                        </a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav" sec:authorize="isAuthenticated()">
+                    <li class="nav-item my-auto">
+                        <a class="nav-link">
+                            <i class="fas fa-user"></i>
+                            <span sec:authentication="name" class="ms-1"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item my-auto">
+                        <form method="post" th:action="@{/logout}">
+                            <button class="btn nav-link" type="submit"><i class="fas fa-sign-out-alt"></i></button>
+                        </form>
+                    </li>
+                </ul> 
             </div>
         </div>
     </nav>
