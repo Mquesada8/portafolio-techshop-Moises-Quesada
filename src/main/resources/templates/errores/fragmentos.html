@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<!-- Esto es un comentario...  -->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <div th:fragment="errorMensaje" class="alert alert-danger" role="alert" th:text="${errorMensaje}"></div>
+    </body>
+</html>

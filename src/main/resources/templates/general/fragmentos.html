@@ -17,6 +17,7 @@
     <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
     <script th:src="@{/webjars/jquery/jquery.min.js}"></script>
     <script th:src="@{/js/rutinas.js}"></script>
+    <link th:href="@{/css/estilos.css}" rel="stylesheet"/>
     <meta name="_csrf" th:content="${_csrf.token}"/>
     <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
 </head>
@@ -69,6 +70,11 @@
                     </li>
                 </ul>
                 <div id="resultBlock">
+                    <div th:if="${session.carrito != null and !session.carrito.empty}" class="nav-item">
+                        <a class="btn btn-primary" th:href="@{/carrito/listado}">
+                            <i class="fas fa-shopping-cart"></i> [[#{carrito.verCarrito}]]
+                        </a>
+                    </div>
                 </div>
 
                 <ul class="navbar-nav" sec:authorize="!isAuthenticated()">
