@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- Esto es un comentario...  -->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+    <head th:replace="~{general/fragmentos :: head}"></head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+
+        <section th:replace="~{general/fragmentos :: mostrarToast}"></section>
+
+        <section class="container py-3">
+            <h2>[[#{accion.actualizar}]]</h2>
+            <form th:action="@{/usuario/guardar}" method="post" enctype="multipart/form-data">
+                        <input type="hidden" id="usuarioId" name="idUsuario" th:value="${usuario.idUsuario}"/>
+                        <input type="hidden" id="rutaImagen" name="rutaImagen" th:value="${usuario.rutaImagen}"/>
+                        <div class='mb-3'>
+                            <label>[[#{usuario.username}]]</label>
+                            <input type="text" id='username' name='username' th:value="${usuario.username}" class='form-control' maxlength="30" required/>                                   
+                        </div>
+                        <div class='mb-3'>
+                            <label>[[#{usuario.password}]]</label>
+                            <input type="password" id='password' name='password' class='form-control' maxlength="15"/>                                   
+                        </div>
+                        <div class='mb-3'>
+                            <label>[[#{usuario.nombre}]]</label>
+                            <input type="text" id='nombre' name='nombre' th:value="${usuario.nombre}" class='form-control' maxlength="20" required/>                                    
+                        </div>
+                        <div class='mb-3'>
+                            <label>[[#{usuario.apellidos}]]</label>
+                            <input type="text" id='apellidos' name='apellidos' th:value="${usuario.apellidos}" class='form-control' maxlength="30" required/>                                    
+                        </div>
+                        <div class='mb-3'>
+                            <label>[[#{usuario.correo}]]</label>
+                            <input type="email" id='correo' name='correo' th:value="${usuario.correo}" class='form-control' maxlength="75" required/>                                   
+                        </div>
+                        <div class='mb-3'>
+                            <label>[[#{usuario.telefono}]]</label>
+                            <input type="tel" id='telefono' name='telefono' th:value="${usuario.telefono}" class='form-control' maxlength="25"/>
+                        </div>
+                        <div class='mb-3'>
+                            <label>[[#{usuario.activo}]]</label>
+                            <input type="checkbox" id='activo' name='activo' th:checked="${usuario.activo}" class='form-check-input'/>
+                        </div>
+                        <div class='mb-3'>
+                            <label for="imagenFile">[[#{usuario.imagen}]]</label>
+                            <input type="file" id="imagenFile" name="imagenFile" class="form-control"/>
+                            <img id="usuarioPreview" class="d-none mt-2" alt="Imagen de usuario" height="200"/>
+                        </div>
+                    
+                <a class="btn btn-secondary" th:href="@{/usuario/listado}">[[#{accion.regresar}]]</a>
+                <button class="btn btn-success" type="submit">[[#{accion.guardar}]]</button>
+            </form>
+        </section>
+
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
