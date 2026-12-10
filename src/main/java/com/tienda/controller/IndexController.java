@@ -14,7 +14,7 @@ public class IndexController {
     private final ProductoService productoService;
     private final CategoriaService categoriaService;
 
-    @GetMapping("/")
+    @GetMapping({"/", "/index"})
     public String muestraIndex(Model model) {
         var productos = productoService.getProductos(false);
         model.addAttribute("productos", productos);

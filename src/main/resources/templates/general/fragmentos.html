@@ -82,7 +82,8 @@
                 <ul class="navbar-nav" sec:authorize="isAuthenticated()">
                     <li class="nav-item my-auto">
                         <a class="nav-link">
-                            <i class="fas fa-user"></i>
+                            <img th:if="${session.imagenUsuario != null}" th:src="${session.imagenUsuario}" height="30" alt=""/>
+                            <i th:if="${session.imagenUsuario == null}" class="fas fa-user"></i>
                             <span sec:authentication="name" class="ms-1"></span>
                         </a>
                     </li>

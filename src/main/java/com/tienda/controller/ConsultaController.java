@@ -8,19 +8,17 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/consultas")
 public class ConsultaController {
 
     private final ProductoService productoService;
 
     private final CategoriaService categoriaService;
 
-    @GetMapping("/{idCategoria}")
+    @GetMapping({"/consultas/{idCategoria}", "/productos/categoria/{idCategoria}"})
     public String muestraProductoEnIndex(@PathVariable("idCategoria") Integer idCategoria, Model model) {
         model.addAttribute("idCategoriaActual", idCategoria);
         var categoriaOpt = categoriaService.getCategoria(idCategoria);
@@ -36,14 +34,14 @@ public class ConsultaController {
     }
 
 
-    @GetMapping("/listado")
+    @GetMapping("/consultas/listado")
     public String listado(Model model) {
         var productos = productoService.getProductos(false);
         model.addAttribute("productos", productos);
         return "consultas/listado";
     }
 
-    @PostMapping("/consultaDerivada")
+    @PostMapping("/consultas/consultaDerivada")
     public String consultaDerivada(@RequestParam() double precioInf,
             @RequestParam() double precioSup,
             Model model) {
@@ -54,7 +52,7 @@ public class ConsultaController {
         return "consultas/listado";
     }
 
-    @PostMapping("/consultaJPQL")
+    @PostMapping("/consultas/consultaJPQL")
     public String consultaJPQL(@RequestParam() double precioInf,
             @RequestParam() double precioSup,
             Model model) {
@@ -65,7 +63,7 @@ public class ConsultaController {
         return "consultas/listado";
     }
 
-    @PostMapping("/consultaSQL")
+    @PostMapping("/consultas/consultaSQL")
     public String consultaSQL(@RequestParam() double precioInf,
             @RequestParam() double precioSup,
             Model model) {

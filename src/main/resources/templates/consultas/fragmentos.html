@@ -17,7 +17,7 @@
                         </a>
                     </li>
                     <li th:each="c : ${categorias}" class="nav-item">
-                        <a th:href="@{/consultas/{id}(id=${c.idCategoria})}"                           
+                        <a th:href="@{/productos/categoria/{id}(id=${c.idCategoria})}"                           
                            class="nav-link">
                             [[${c.descripcion}]]
                         </a>
