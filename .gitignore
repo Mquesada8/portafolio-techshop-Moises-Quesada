@@ -1,0 +1,7 @@
+/target/
+/nbproject/private/
+*.log
+.DS_Store
+.env
+/src/main/resources/firebase/*.json
+/src/main/resources/application-local.properties
